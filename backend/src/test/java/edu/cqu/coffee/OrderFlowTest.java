@@ -37,7 +37,7 @@ class OrderFlowTest {
     void due(String no){db.update("UPDATE payment_attempts SET next_check_at=0,created_at=created_at-20000 WHERE order_no=?",no);db.update("UPDATE device_tasks SET next_run_at=0 WHERE order_no=?",no);}
     @BeforeEach void setup(){
         db.update("DELETE FROM device_tasks");db.update("DELETE FROM payment_attempts");db.update("DELETE FROM coffee_orders");client=UUID.randomUUID().toString();
-        reset(payment,device);when(payment.configured()).thenReturn(true);when(payment.requestFee()).thenReturn(1);
+        reset(payment,device);when(payment.configured()).thenReturn(true);when(payment.requestFee(anyInt())).thenReturn(1);
         when(payment.pay(anyString(),eq(1),eq(code),anyString())).thenAnswer(inv->new Result(Status.SUCCESS,"WX"+UUID.randomUUID(),""));
         when(payment.query(anyString(),eq(1))).thenReturn(new Result(Status.SUCCESS,"WX"+UUID.randomUUID(),""));
         when(payment.reverse(anyString())).thenReturn(new Result(Status.REVERSED,null,""));

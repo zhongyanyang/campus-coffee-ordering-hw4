@@ -24,22 +24,22 @@ GitHub 仓库：[zhongyanyang/campus-coffee-ordering-hw4](https://github.com/zho
 
 ## 支付配置
 
-当前没有商户凭据，因此实际支付联调尚未执行。页面可以浏览、定制、下单、取消、恢复订单；点击付款会收到明确的未配置提示。程序不提供绕过官方支付的成功按钮。
+默认使用本地演示支付，可无凭据点通下单、支付、制作和取杯流程。演示付款只生成本地演示流水，不访问微信、不扣款；页面会明确标注“本地演示支付”。官方微信V2仿真适配器仍可启用，但当前没有商户凭据，因此实际平台联调尚未执行。
 
 复制配置模板：
 
     Copy-Item backend/config/application.local.example.yml backend/config/application.local.yml
 
-填写 app-id、merchant-id、api-v2-key 和 PKCS12 商户 API 证书的绝对路径；证书密码通常为商户号，以实际配置为准。若已有官方 sandbox_signkey，可填写 sandbox-key，无需再调用获取接口。配置文件与证书均已加入忽略规则，勿交作业或提交到版本库。
+取得官方仿真凭据后，将 mode 改为 `WECHAT_SANDBOX`，填写 app-id、merchant-id、api-v2-key 和 PKCS12 商户 API 证书的绝对路径；证书密码通常为商户号，以实际配置为准。若已有官方 sandbox_signkey，可填写 sandbox-key，无需再调用获取接口。配置文件与证书均已加入忽略规则，勿交作业或提交到版本库。
 
-也支持环境变量 WECHAT_APP_ID、WECHAT_MCH_ID、WECHAT_API_V2_KEY、WECHAT_SANDBOX_KEY、WECHAT_CERT_PATH、WECHAT_CERT_PASSWORD。默认仿真请求金额为1分，业务订单保持原价；具体说明见 docs/实现与支付说明.md。本地配置变更后重启后端。
+也支持环境变量 WECHAT_PAYMENT_MODE、WECHAT_APP_ID、WECHAT_MCH_ID、WECHAT_API_V2_KEY、WECHAT_SANDBOX_KEY、WECHAT_CERT_PATH、WECHAT_CERT_PASSWORD。`WECHAT_PAYMENT_MODE=DEMO` 为默认本地演示模式；`WECHAT_PAYMENT_MODE=WECHAT_SANDBOX` 使用官方仿真接口，请求金额默认为1分，业务订单保持原价。具体说明见 docs/实现与支付说明.md。本地配置变更后重启后端。
 
 ## 演示步骤
 
 1. 打开菜单，红茶拿铁售罄不可选择。选择拿铁、大杯、燕麦奶，合计为21元。
 2. 点击去支付，订单保存至 MySQL；刷新页面，规格、价格和倒计时保持。
-3. 未配置凭据时，输入18位数字提交，查看服务未配置提示，可返回支付或取消。
-4. 取得凭据后，输入官方测试要求的付款码，支付请求与主动查单确认成功后自动制作；默认每杯30秒。
+3. 默认演示模式下，在付款页输入任意18位数字，即可模拟支付成功并进入制作；全程不产生真实扣款。
+4. 取得凭据并切换至官方模式后，输入官方测试要求的付款码，支付请求与主动查单确认成功后自动制作；默认每杯30秒。
 5. 制作完成显示 A3 取杯口，8秒后自动返回首页。制作途中刷新或重启后端，会根据持久化任务恢复进度。
 
 设备模式可配置为 NORMAL、FAIL_ONCE、REJECT。后两者分别用于首次派单失败后重试成功、两次失败后发起撤销补偿。COFFEE_DURATION_SECONDS 可缩短演示时长。成功支付状态只接受支付适配器确认；设备模拟是作业允许的桩模块。
@@ -55,8 +55,8 @@ GitHub 仓库：[zhongyanyang/campus-coffee-ordering-hw4](https://github.com/zho
     npm.cmd ci
     npm.cmd run build
 
-    # 浏览器测试：先启动两个服务，保持官方支付凭据未配置
+    # 浏览器测试：先启动两个服务
     npx.cmd playwright install chromium
     npm.cmd run test:e2e
 
-后端测试在测试上下文中替换外部网关，以验证状态机及补偿；生产代码无本地支付成功网关。浏览器的进度和取杯页面测试使用明确标注的 HTTP fixture，不作为已接通微信接口的证据。实际结果详见 docs/验证记录.md。
+后端测试覆盖本地演示适配器，并在测试上下文中替换外部网关验证状态机及补偿。浏览器的进度和取杯页面测试使用明确标注的 HTTP fixture；这些fixture不作为微信官方接口联调证据。实际结果详见 docs/验证记录.md。

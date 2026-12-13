@@ -3,6 +3,7 @@ package edu.cqu.coffee.svc.paygw;
 import edu.cqu.coffee.biz.order.BusinessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import javax.net.ssl.*;
 import java.net.URI;
 import java.net.http.*;
@@ -12,6 +13,7 @@ import java.time.Duration;
 import java.util.*;
 
 @Component
+@ConditionalOnProperty(prefix="coffee.payment",name="mode",havingValue="WECHAT_SANDBOX")
 public class PaymentAdapter implements PaymentGateway {
     private static final String HOST="https://api.mch.weixin.qq.com";
     private final PaymentProperties p;
@@ -22,13 +24,14 @@ public class PaymentAdapter implements PaymentGateway {
     public boolean configured() {
         return present(p.appId()) && present(p.merchantId()) && (present(p.apiV2Key()) || present(p.sandboxKey())) && present(p.certificatePath()) && Files.isRegularFile(Path.of(p.certificatePath()));
     }
+    public boolean demoMode() { return false; }
     private boolean present(String s) { return s!=null && !s.isBlank(); }
     public void ensureReady() {
         if(!configured()) throw new BusinessException("PAYMENT_NOT_CONFIGURED","支付服务尚未配置，请联系维护人员",HttpStatus.SERVICE_UNAVAILABLE);
         if(p.testFee()<1 || (p.testFee()>3 && !present(p.negativeTest()))) throw new BusinessException("PAYMENT_CONFIG_INVALID","支付测试金额配置无效",HttpStatus.SERVICE_UNAVAILABLE);
         try { sslClient(); key(); } catch(Exception e) { throw new BusinessException("PAYMENT_UNAVAILABLE","支付服务暂不可用，请稍后重试",HttpStatus.SERVICE_UNAVAILABLE); }
     }
-    public int requestFee() { return p.testFee(); }
+    public int requestFee(int businessTotalFee) { return p.testFee(); }
     private Map<String,String> base(String payNo) {
         Map<String,String> m=new LinkedHashMap<>(); m.put("appid",p.appId()); m.put("mch_id",p.merchantId());
         m.put("nonce_str",UUID.randomUUID().toString().replace("-","")); m.put("out_trade_no",payNo); return m;

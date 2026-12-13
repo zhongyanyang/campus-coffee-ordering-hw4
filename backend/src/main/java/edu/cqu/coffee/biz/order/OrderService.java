@@ -62,7 +62,7 @@ public class OrderService {
         payment.ensureReady();
         Attempt attempt=transaction(()->{
             Order locked=repo.owned(no,client,true); locked.beginPayment();repo.update(locked);
-            return repo.createAttempt(locked,payment.requestFee());
+            return repo.createAttempt(locked,payment.requestFee(locked.totalFee));
         });
         emit(no);
         Result result=payment.pay(attempt.payNo(),attempt.fee(),authCode,item.recipeName());
@@ -195,6 +195,6 @@ public class OrderService {
         if(o.state==Order.State.MAKING && task.isPresent() && task.get().startedAt()!=null) {
             var p=device.progress(task.get().startedAt(),o.quantity);percent=p.percent();remaining=p.remainingSeconds();stage=p.stage();
         }
-        return new OrderView(o.orderNo,snapshot(o),o.totalFee,o.state,o.message,o.createdAt,o.expiresAt,o.pickup,percent,remaining,stage,o.payable() && o.expiresAt>System.currentTimeMillis(),o.cancellable(),payment.configured());
+        return new OrderView(o.orderNo,snapshot(o),o.totalFee,o.state,o.message,o.createdAt,o.expiresAt,o.pickup,percent,remaining,stage,o.payable() && o.expiresAt>System.currentTimeMillis(),o.cancellable(),payment.configured(),payment.demoMode());
     }
 }

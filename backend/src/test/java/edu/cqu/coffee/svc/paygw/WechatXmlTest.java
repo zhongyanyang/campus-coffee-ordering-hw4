@@ -17,14 +17,14 @@ class WechatXmlTest {
         assertThrows(IllegalArgumentException.class,()->WechatXml.read("<xml><a>1</a><a>2</a></xml>"));
     }
     @Test void rejectsMismatchedAmountOrMerchant() throws Exception {
-        var p=new PaymentProperties("app","mch","","key","","",1,"",1000);var adapter=new PaymentAdapter(p);
+        var p=new PaymentProperties("app","mch","","key","","",1,"",1000,"WECHAT_SANDBOX");var adapter=new PaymentAdapter(p);
         var r=new HashMap<>(Map.of("return_code","SUCCESS","result_code","SUCCESS","appid","app","mch_id","mch","out_trade_no","pay","transaction_id","wx","total_fee","1"));
         r.put("sign",WechatXml.sign(r,"key"));assertEquals(PaymentGateway.Status.SUCCESS,adapter.interpret(r,"pay",1,false).status());
         assertEquals(PaymentGateway.Status.UNKNOWN,adapter.interpret(r,"pay",2,false).status());
         r.put("mch_id","other");r.put("sign",WechatXml.sign(r,"key"));assertEquals(PaymentGateway.Status.UNKNOWN,adapter.interpret(r,"pay",1,false).status());
     }
     @Test void queryInterpretsSignedStatesAndRequiresCorrectOrder() throws Exception {
-        var adapter=new PaymentAdapter(new PaymentProperties("app","mch","","key","","",1,"",1000));
+        var adapter=new PaymentAdapter(new PaymentProperties("app","mch","","key","","",1,"",1000,"WECHAT_SANDBOX"));
         var r=new HashMap<>(Map.of("return_code","SUCCESS","result_code","SUCCESS","appid","app","mch_id","mch","out_trade_no","pay","trade_state","USERPAYING"));
         r.put("sign",WechatXml.sign(r,"key"));assertEquals(PaymentGateway.Status.PENDING,adapter.interpret(r,"pay",1,true).status());
         r.put("trade_state","PAYERROR");r.put("sign",WechatXml.sign(r,"key"));assertEquals(PaymentGateway.Status.FAILED,adapter.interpret(r,"pay",1,true).status());
@@ -33,7 +33,7 @@ class WechatXmlTest {
         r.put("trade_state","REFUND");r.put("sign",WechatXml.sign(r,"key"));assertEquals(PaymentGateway.Status.PENDING,adapter.interpret(r,"pay",1,true).status());
     }
     @Test void noCredentialsFailsClosed(){
-        var adapter=new PaymentAdapter(new PaymentProperties("","","","","","",1,"",1000));
+        var adapter=new PaymentAdapter(new PaymentProperties("","","","","","",1,"",1000,"WECHAT_SANDBOX"));
         assertFalse(adapter.configured());assertThrows(edu.cqu.coffee.biz.order.BusinessException.class,adapter::ensureReady);
     }
 }

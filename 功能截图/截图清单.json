@@ -1,8 +1,9 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-14",
   "viewport": "390 × 980 CSS px",
   "deviceScaleFactor": 2,
   "actualPaymentVerified": false,
+  "demoPaymentVerified": true,
   "shots": [
     {
       "number": 1,
@@ -70,11 +71,11 @@
     },
     {
       "number": 9,
-      "name": "支付未配置提示",
-      "description": "当前未提供商户凭据，实际后端明确返回未配置，不虚构支付成功。",
-      "file": "01_实际运行/09_支付未配置提示.png",
-      "source": "实际运行的H5、Spring Boot和MySQL",
-      "url": "/order/C253ba51f0bbe4689a6ded8033/problem"
+      "name": "本地演示支付成功",
+      "description": "本地演示适配器确认支付并推进订单，不连接微信且不产生扣款。",
+      "file": "01_实际运行/09_本地演示支付成功.png",
+      "source": "实际运行的H5和Spring Boot本地演示支付模式",
+      "url": "/order/{demo-order}/progress"
     },
     {
       "number": 10,
@@ -163,6 +164,30 @@
       "file": "02_测试场景/20_补偿完成款项退回.png",
       "source": "浏览器HTTP测试数据驱动真实Vue页面；非官方支付联调",
       "url": "/order/C202612070001DEMO00000001/problem"
+    },
+    {
+      "number": 21,
+      "name": "演示付款输入",
+      "description": "H2验证配置下的真实后端订单进入本地演示支付；任意18位数字仅为演示输入，不会扣款。",
+      "file": "01_实际运行/21_演示付款输入.png",
+      "source": "真实H5和Spring Boot本地演示支付模式，H2验证库",
+      "url": "/order/{demo-order}/pay"
+    },
+    {
+      "number": 22,
+      "name": "演示支付后制作",
+      "description": "本地演示适配器确认后，实际后端创建设备桩任务并显示制作进度。",
+      "file": "01_实际运行/22_演示支付后制作.png",
+      "source": "真实H5和Spring Boot本地演示支付模式，H2验证库",
+      "url": "/order/{demo-order}/progress"
+    },
+    {
+      "number": 23,
+      "name": "演示完成取杯",
+      "description": "本地演示支付后端到端流程完成，显示A3取杯口及8秒返回提示。",
+      "file": "01_实际运行/23_演示完成取杯.png",
+      "source": "真实H5和Spring Boot本地演示支付模式，H2验证库",
+      "url": "/order/{demo-order}/done"
     }
   ]
 }

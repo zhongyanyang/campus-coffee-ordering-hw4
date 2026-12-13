@@ -1,6 +1,8 @@
 # Copy to application.local.yml in this directory. Never commit real credentials.
 coffee:
   payment:
+    # DEMO completes locally without transferring money. Use WECHAT_SANDBOX for official testing.
+    mode: DEMO
     app-id: ""
     merchant-id: ""
     api-v2-key: ""

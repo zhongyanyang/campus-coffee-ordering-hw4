@@ -18,6 +18,7 @@ public final class Models {
     public record PayRequest(@NotBlank @Pattern(regexp="[0-9]{18}", message="请输入18位微信付款码") String authCode) {}
     public record OrderView(String orderNo, Snapshot item, int totalFee, Order.State state, String message,
                             long createdAt, long expiresAt, String pickup, int progress, int remainingSeconds,
-                            String stage, boolean canPay, boolean canCancel, boolean paymentConfigured) {}
+                            String stage, boolean canPay, boolean canCancel, boolean paymentConfigured,
+                            boolean demoPayment) {}
     public record ErrorBody(String code, String message) {}
 }

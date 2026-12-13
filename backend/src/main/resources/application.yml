@@ -21,6 +21,7 @@ spring:
       request-timeout: 180000
 coffee:
   payment:
+    mode: ${WECHAT_PAYMENT_MODE:DEMO}
     app-id: ${WECHAT_APP_ID:}
     merchant-id: ${WECHAT_MCH_ID:}
     api-v2-key: ${WECHAT_API_V2_KEY:}
