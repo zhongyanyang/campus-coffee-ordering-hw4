@@ -1,0 +1,20 @@
+name: campus-coffee-hw4
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: campus_coffee
+      MYSQL_USER: coffee
+      MYSQL_PASSWORD: ${DB_PASSWORD:-coffee_dev_only}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_dev_only}
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - coffee_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+volumes:
+  coffee_mysql:

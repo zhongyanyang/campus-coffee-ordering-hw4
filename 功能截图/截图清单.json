@@ -1,0 +1,168 @@
+{
+  "date": "2026-12-07",
+  "viewport": "390 × 980 CSS px",
+  "deviceScaleFactor": 2,
+  "actualPaymentVerified": false,
+  "shots": [
+    {
+      "number": 1,
+      "name": "菜单与售罄状态",
+      "description": "六款饮品、基础价格、售罄置灰及不可点击。",
+      "file": "01_实际运行/01_菜单与售罄状态.png",
+      "source": "实际运行的H5、Spring Boot和MySQL",
+      "url": "/"
+    },
+    {
+      "number": 2,
+      "name": "默认定制",
+      "description": "默认中杯、半糖、热饮，不加料，合计16元。",
+      "file": "01_实际运行/02_默认定制.png",
+      "source": "实际运行的H5、Spring Boot和MySQL",
+      "url": "/customize/latte"
+    },
+    {
+      "number": 3,
+      "name": "规格加料与即时计价",
+      "description": "选择大杯及燕麦奶，价格构成为16+2+3=21元。",
+      "file": "01_实际运行/03_规格加料与即时计价.png",
+      "source": "实际运行的H5、Spring Boot和MySQL",
+      "url": "/customize/latte"
+    },
+    {
+      "number": 4,
+      "name": "多杯与加料数量限制",
+      "description": "选择两种加料后其余加料不可选；两杯合计48元，数量步进器生效。",
+      "file": "01_实际运行/04_多杯与加料数量限制.png",
+      "source": "实际运行的H5、Spring Boot和MySQL",
+      "url": "/customize/latte"
+    },
+    {
+      "number": 5,
+      "name": "建单成功与待支付",
+      "description": "真实后端建单后展示21元、订单摘要、支付倒计时；付款码未填时不可提交。",
+      "file": "01_实际运行/05_建单成功与待支付.png",
+      "source": "实际运行的H5、Spring Boot和MySQL",
+      "url": "/order/C253ba51f0bbe4689a6ded8033/pay"
+    },
+    {
+      "number": 6,
+      "name": "付款码输入与支付入口",
+      "description": "输入18位测试数字后按钮可用；输入以圆点遮挡，未使用真实付款码。",
+      "file": "01_实际运行/06_付款码输入与支付入口.png",
+      "source": "实际运行的H5、Spring Boot和MySQL",
+      "url": "/order/C253ba51f0bbe4689a6ded8033/pay"
+    },
+    {
+      "number": 7,
+      "name": "首页继续已有订单",
+      "description": "返回首页后通过本地保存的订单号显示继续订单入口。",
+      "file": "01_实际运行/07_首页继续已有订单.png",
+      "source": "实际运行的H5、Spring Boot和MySQL",
+      "url": "/"
+    },
+    {
+      "number": 8,
+      "name": "刷新恢复订单",
+      "description": "刷新后从MySQL恢复同一订单、规格、金额及剩余时间；付款码不保留。",
+      "file": "01_实际运行/08_刷新恢复订单.png",
+      "source": "实际运行的H5、Spring Boot和MySQL",
+      "url": "/order/C253ba51f0bbe4689a6ded8033/pay"
+    },
+    {
+      "number": 9,
+      "name": "支付未配置提示",
+      "description": "当前未提供商户凭据，实际后端明确返回未配置，不虚构支付成功。",
+      "file": "01_实际运行/09_支付未配置提示.png",
+      "source": "实际运行的H5、Spring Boot和MySQL",
+      "url": "/order/C253ba51f0bbe4689a6ded8033/problem"
+    },
+    {
+      "number": 10,
+      "name": "未付款订单取消",
+      "description": "真实后端取消未付款订单，页面显示终态。",
+      "file": "01_实际运行/10_未付款订单取消.png",
+      "source": "实际运行的H5、Spring Boot和MySQL",
+      "url": "/order/C253ba51f0bbe4689a6ded8033/problem"
+    },
+    {
+      "number": 11,
+      "name": "支付确认中",
+      "description": "支付结果未明时禁用重复提交并提示自动确认。",
+      "file": "02_测试场景/11_支付确认中.png",
+      "source": "浏览器HTTP测试数据驱动真实Vue页面；非官方支付联调",
+      "url": "/order/C202612070001DEMO00000001/pay"
+    },
+    {
+      "number": 12,
+      "name": "支付成功等待制作",
+      "description": "已支付、待设备接单，展示支付成功状态及制作前取消入口。",
+      "file": "02_测试场景/12_支付成功等待制作.png",
+      "source": "浏览器HTTP测试数据驱动真实Vue页面；非官方支付联调",
+      "url": "/order/C202612070001DEMO00000001/progress"
+    },
+    {
+      "number": 13,
+      "name": "制作进度与萃取",
+      "description": "制作中45%，阶段为研磨与萃取，显示剩余时间和取杯口。",
+      "file": "02_测试场景/13_制作进度与萃取.png",
+      "source": "浏览器HTTP测试数据驱动真实Vue页面；非官方支付联调",
+      "url": "/order/C202612070001DEMO00000001/progress"
+    },
+    {
+      "number": 14,
+      "name": "制作阶段更新",
+      "description": "进度78%，阶段推进至加奶与调味；已完成阶段打勾。",
+      "file": "02_测试场景/14_制作阶段更新.png",
+      "source": "浏览器HTTP测试数据驱动真实Vue页面；非官方支付联调",
+      "url": "/order/C202612070001DEMO00000001/progress"
+    },
+    {
+      "number": 15,
+      "name": "制作完成与取杯",
+      "description": "完成后展示A3取杯口、饮品和订单摘要、8秒自动返回首页。",
+      "file": "02_测试场景/15_制作完成与取杯.png",
+      "source": "浏览器HTTP测试数据驱动真实Vue页面；非官方支付联调",
+      "url": "/order/C202612070001DEMO00000001/done"
+    },
+    {
+      "number": 16,
+      "name": "支付失败与重试",
+      "description": "确认支付失败后提供返回支付及取消入口。",
+      "file": "02_测试场景/16_支付失败与重试.png",
+      "source": "浏览器HTTP测试数据驱动真实Vue页面；非官方支付联调",
+      "url": "/order/C202612070001DEMO00000001/problem"
+    },
+    {
+      "number": 17,
+      "name": "支付超时",
+      "description": "未支付订单超时，提供重新选购和返回首页入口。",
+      "file": "02_测试场景/17_支付超时.png",
+      "source": "浏览器HTTP测试数据驱动真实Vue页面；非官方支付联调",
+      "url": "/order/C202612070001DEMO00000001/problem"
+    },
+    {
+      "number": 18,
+      "name": "取消支付结果确认中",
+      "description": "支付结果未明时取消，保持处理中，不提前宣告取消或退款成功。",
+      "file": "02_测试场景/18_取消支付结果确认中.png",
+      "source": "浏览器HTTP测试数据驱动真实Vue页面；非官方支付联调",
+      "url": "/order/C202612070001DEMO00000001/problem"
+    },
+    {
+      "number": 19,
+      "name": "派单失败退款处理中",
+      "description": "设备两次拒绝后的补偿状态，提示办理原路退回。",
+      "file": "02_测试场景/19_派单失败退款处理中.png",
+      "source": "浏览器HTTP测试数据驱动真实Vue页面；非官方支付联调",
+      "url": "/order/C202612070001DEMO00000001/problem"
+    },
+    {
+      "number": 20,
+      "name": "补偿完成款项退回",
+      "description": "撤销已确认后显示款项退回，并提供重新选购入口。",
+      "file": "02_测试场景/20_补偿完成款项退回.png",
+      "source": "浏览器HTTP测试数据驱动真实Vue页面；非官方支付联调",
+      "url": "/order/C202612070001DEMO00000001/problem"
+    }
+  ]
+}

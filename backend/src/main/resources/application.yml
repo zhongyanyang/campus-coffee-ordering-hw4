@@ -1,0 +1,36 @@
+server:
+  port: ${SERVER_PORT:8084}
+  error:
+    include-message: never
+spring:
+  application:
+    name: campus-coffee
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3307/campus_coffee?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai}
+    username: ${DB_USER:coffee}
+    password: ${DB_PASSWORD:coffee_dev_only}
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+  mvc:
+    async:
+      request-timeout: 180000
+coffee:
+  payment:
+    app-id: ${WECHAT_APP_ID:}
+    merchant-id: ${WECHAT_MCH_ID:}
+    api-v2-key: ${WECHAT_API_V2_KEY:}
+    sandbox-key: ${WECHAT_SANDBOX_KEY:}
+    certificate-path: ${WECHAT_CERT_PATH:}
+    certificate-password: ${WECHAT_CERT_PASSWORD:}
+    test-fee: ${WECHAT_TEST_FEE:1}
+    negative-test: ${WECHAT_NEGATIVE_TEST:}
+    request-timeout-ms: ${WECHAT_TIMEOUT_MS:10000}
+  device:
+    mode: ${COFFEE_DEVICE_MODE:NORMAL}
+    duration-seconds: ${COFFEE_DURATION_SECONDS:30}
+  jobs-enabled: true

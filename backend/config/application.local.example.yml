@@ -1,0 +1,16 @@
+# Copy to application.local.yml in this directory. Never commit real credentials.
+coffee:
+  payment:
+    app-id: ""
+    merchant-id: ""
+    api-v2-key: ""
+    # Optional: use an already obtained official sandbox_signkey instead of fetching it.
+    sandbox-key: ""
+    certificate-path: ""
+    certificate-password: ""
+    test-fee: 1
+    negative-test: ""
+    request-timeout-ms: 10000
+  device:
+    mode: NORMAL
+    duration-seconds: 30
